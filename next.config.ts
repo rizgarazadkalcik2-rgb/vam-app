@@ -34,7 +34,14 @@ const STATIC_PAGE_CSP =
   "default-src 'self'; " +
   "script-src 'self' 'unsafe-inline' 'unsafe-eval' blob:; " +
   "style-src 'self' 'unsafe-inline'; " +
-  "font-src 'self' data:; " +
+  // DİKKAT: buradaki blob: ZORUNLU ve STRICT_CSP'dekinden farkı budur.
+  // Bu 3 sayfa fontlarını base64 manifestten URL.createObjectURL ile blob:
+  // URL'e çeviriyor. blob: olmadan CSP her @font-face'i engelliyordu ve
+  // vitrin sayfaları Georgia'ya düşüyordu (canlıda ölçüldü: 27 font
+  // "error", 72 CSP ihlali, Cormorant/Cinzel/Outfit üçü de yüklenmiyor).
+  // STRICT_CSP'ye EKLEME — oradaki sayfalar fontları /fonts/*.woff2'den
+  // self-host ediyor, blob:'a ihtiyaçları yok.
+  "font-src 'self' data: blob:; " +
   "img-src 'self' data: blob: https:; " +
   "connect-src 'self' https:; " +
   "worker-src 'self' blob:; " +
@@ -63,6 +70,35 @@ const staticPageHeaders = [
   { key: "Content-Security-Policy", value: STATIC_PAGE_CSP },
 ];
 
+const SITE_URL = "https://visitvam.com";
+const STATIC_PAGES = ["/", "/about", "/experiences"] as const;
+// TR öneksizdir (bkz. src/middleware.ts) — bu yüzden listede yok.
+const LANG_PREFIXES = ["de", "en", "ku", "ckb"] as const;
+
+// Statik sayfaların TÜM dil varyantları, her biri kendi canonical'ıyla.
+//
+// NEDEN: next.config headers()/rewrites() isteğin GELDİĞİ yolu görür,
+// middleware'in rewrite ettiği hâlini değil. Yani "/" kuralı "/de"ye
+// uygulanmıyordu ve /de, /de/about, /ckb ... STRICT_CSP alıyordu —
+// canlıda ölçüldü. Statik sayfaların gevşek CSP'si ve must-revalidate'i
+// bu varyantlara hiç ulaşmıyordu.
+//
+// Canonical da buradan veriliyor: üç statik dosya beş dile birden hizmet
+// ettiği için HTML içine gömülü tek bir canonical zorunlu olarak yanlıştı
+// (/de/about, "ben /about'un kopyasıyım" diyordu ve Almanca vitrin sayfası
+// indekslenemiyordu). HTTP Link başlığı URL başına doğru değeri verir.
+function staticPageVariants(): { source: string; canonical: string }[] {
+  const out: { source: string; canonical: string }[] = [];
+  for (const page of STATIC_PAGES) {
+    out.push({ source: page, canonical: `${SITE_URL}${page === "/" ? "/" : page}` });
+    for (const lang of LANG_PREFIXES) {
+      const source = page === "/" ? `/${lang}` : `/${lang}${page}`;
+      out.push({ source, canonical: `${SITE_URL}${source}` });
+    }
+  }
+  return out;
+}
+
 const nextConfig: NextConfig = {
   images: {
     // Sadece Vercel Blob'dan gelen görseller optimize edilir — admin'in
@@ -78,10 +114,14 @@ const nextConfig: NextConfig = {
         source: "/:path*",
         headers: securityHeaders,
       },
-      // 3 statik bundler sayfası — bkz. staticPageHeaders tanımındaki not.
-      { source: "/", headers: staticPageHeaders },
-      { source: "/experiences", headers: staticPageHeaders },
-      { source: "/about", headers: staticPageHeaders },
+      // 3 statik bundler sayfası × 5 dil — bkz. staticPageVariants() notu.
+      ...staticPageVariants().map(({ source, canonical }) => ({
+        source,
+        headers: [
+          ...staticPageHeaders,
+          { key: "Link", value: `<${canonical}>; rel="canonical"` },
+        ],
+      })),
     ];
   },
   async redirects() {
