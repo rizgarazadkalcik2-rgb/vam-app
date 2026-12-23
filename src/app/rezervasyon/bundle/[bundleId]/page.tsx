@@ -1,5 +1,5 @@
 import { notFound } from "next/navigation";
-import { getBundleById } from "@/lib/bundles";
+import { getBundleById, localizeBundle } from "@/lib/bundles";
 import { getLang } from "@/lib/i18n";
 import { getCurrency } from "@/lib/getCurrency";
 import { t } from "@/lib/dictionary";
@@ -16,11 +16,13 @@ export default async function BundleRezervasyonPage({
   params: Promise<{ bundleId: string }>;
 }) {
   const { bundleId } = await params;
-  const [bundle, lang, currency] = await Promise.all([getBundleById(Number(bundleId)), getLang(), getCurrency()]);
+  const [rawBundle, lang, currency] = await Promise.all([getBundleById(Number(bundleId)), getLang(), getCurrency()]);
 
-  if (!bundle || bundle.status !== "active") {
+  if (!rawBundle || rawBundle.status !== "active") {
     notFound();
   }
+
+  const bundle = localizeBundle(rawBundle, lang);
 
   return (
     <ReservationForm
