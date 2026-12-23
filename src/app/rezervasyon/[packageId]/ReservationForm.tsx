@@ -313,6 +313,9 @@ const pageStyle: React.CSSProperties = {
 
 const cardStyle: React.CSSProperties = {
   background: "#fff",
+  // Kart her temada beyaz; renk verilmezse koyu modda body'nin açık gri
+  // rengi (globals.css) miras alınır ve başlık + input metni okunmaz.
+  color: "#1c1410",
   borderRadius: 10,
   padding: 32,
   width: "100%",
