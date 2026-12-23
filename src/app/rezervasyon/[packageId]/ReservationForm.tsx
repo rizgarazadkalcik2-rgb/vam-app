@@ -97,9 +97,7 @@ export default function ReservationForm({
         <div style={cardStyle}>
           <div style={{ textAlign: "center", padding: "20px 0" }}>
             <div style={{ fontSize: 48, marginBottom: 16 }}>✓</div>
-            <div style={{ fontFamily: "Georgia, serif", fontSize: 22, fontWeight: 700, marginBottom: 12 }}>
-              {t("rez_success_title", lang)}
-            </div>
+            <h1 style={{ ...headingStyle, marginBottom: 12 }}>{t("rez_success_title", lang)}</h1>
             <p style={{ fontSize: 14, color: "#6f6558", lineHeight: 1.7, marginBottom: 24 }}>
               <strong>{item.title}</strong> {t("rez_success_body_1", lang)}{" "}
               {t("rez_success_body_2", lang)}
@@ -134,9 +132,7 @@ export default function ReservationForm({
           <div style={{ fontSize: 11, letterSpacing: "0.15em", color: "#c4522a", textTransform: "uppercase", marginBottom: 8 }}>
             {t("rez_eyebrow", lang)}
           </div>
-          <div style={{ fontFamily: "Georgia, serif", fontSize: 24, fontWeight: 700, marginBottom: 6 }}>
-            {item.title}
-          </div>
+          <h1 style={{ ...headingStyle, marginBottom: 6 }}>{item.title}</h1>
           <div style={{ fontSize: 13, color: "#6f6558" }}>{item.subtitle}</div>
         </div>
 
@@ -266,7 +262,7 @@ export default function ReservationForm({
             }}
           >
             <span style={{ fontSize: 13, color: "#6f6558" }}>{t("rez_total", lang)}</span>
-            <span style={{ fontFamily: "Georgia, serif", fontSize: 20, fontWeight: 700, color: "#c4522a" }}>
+            <span style={{ fontFamily: "var(--font-display)", fontSize: 22, fontWeight: 700, color: "#c4522a" }}>
               {formatPrice(totalPrice, currency)}
             </span>
           </div>
@@ -303,7 +299,8 @@ export default function ReservationForm({
 }
 
 const pageStyle: React.CSSProperties = {
-  minHeight: "100vh",
+  // Navbar ve footer rezervasyon/layout.tsx'ten geliyor.
+  minHeight: "60vh",
   background: "#f6f0e4",
   display: "flex",
   alignItems: "center",
@@ -321,6 +318,13 @@ const cardStyle: React.CSSProperties = {
   width: "100%",
   maxWidth: 480,
   boxShadow: "0 4px 16px rgba(28,20,16,0.08)",
+};
+
+const headingStyle: React.CSSProperties = {
+  fontFamily: "var(--font-display)",
+  fontSize: 30,
+  fontWeight: 700,
+  lineHeight: 1.15,
 };
 
 const labelWrap: React.CSSProperties = { display: "block" };
