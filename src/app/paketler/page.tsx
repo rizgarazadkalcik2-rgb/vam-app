@@ -1,3 +1,4 @@
+import { redirect } from "next/navigation";
 import { listActivePackages } from "@/lib/packages";
 import VamNavbar from "@/app/components/VamNavbar";
 import VamFooter from "@/app/components/VamFooter";
@@ -27,6 +28,20 @@ export default async function PaketlerPage({
 }) {
   const params = await searchParams;
   const [packages, lang, currency] = await Promise.all([listActivePackages(), getLang(), getCurrency()]);
+
+  // Yayında hiç tur yokken bu sayfa çıkmaz sokak oluyordu (menüdeki "Paketler"
+  // ve ana sayfa araması buraya geliyor). Ziyaretçi arama bilgileriyle birlikte
+  // /bundles'a gönderilir; ilk tur yayınlanınca sayfa kendiliğinden geri gelir.
+  // Bu yüzden geçici (307) yönlendirme — kalıcı yapılmamalı.
+  if (packages.length === 0) {
+    const qs = new URLSearchParams();
+    for (const key of ["dest", "exp", "guests", "date"] as const) {
+      const value = params[key];
+      if (typeof value === "string" && value) qs.set(key, value);
+    }
+    const target = canonicalForLang("/bundles", await getUrlLang());
+    redirect(qs.size > 0 ? `${target}?${qs}` : target);
+  }
 
   return (
     <div className="vc-root">
