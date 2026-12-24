@@ -101,8 +101,10 @@
 .vc-nav-toggle.open span:nth-child(2) { opacity: 0; }
 .vc-nav-toggle.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
 .vc-nav-mobile-panel { display: none; flex-direction: column; gap: 4px; width: 100%; padding-top: 14px; margin-top: 14px; border-top: 1px solid rgba(255,255,255,0.1); }
-.vc-nav-mobile-panel a, .vc-nav-mobile-panel .vc-btn-cta { padding: 12px 4px; font-size: 15px; }
-.vc-nav-mobile-panel .vc-btn-cta { text-align: center; margin-top: 6px; }
+/* Renk burada açıkça verilmeli — aksi halde bağlantılar .vc-root'un koyu
+   metin rengini miras alıp koyu menü zemininde kayboluyor. */
+.vc-nav-mobile-panel a { padding: 12px 4px; font-size: 15px; color: var(--sand-50); border-bottom: 1px solid rgba(255,255,255,0.08); }
+.vc-nav-mobile-panel .vc-btn-cta { text-align: center; margin-top: 10px; color: #fff; border-bottom: none; }
 .vc-nav-mobile-panel .vc-lang-switcher { padding: 12px 4px; font-size: 14px; }
 .vc-nav-mobile-panel .vc-switcher-group { padding: 12px 4px; gap: 20px; }
 
@@ -206,7 +208,11 @@
    modunda render ediyor; köşe/kırpma burada veriliyor). */
 .vc-partner-photo { width: 72px; height: 72px; object-fit: cover; border-radius: 6px; flex-shrink: 0; }
 
-.vc-sidebar-card { background: var(--surface-card); border: 1px solid var(--border-subtle); border-radius: 12px; padding: 24px; position: sticky; top: 90px; margin-bottom: 18px; }
+.vc-sidebar-card { background: var(--surface-card); border: 1px solid var(--border-subtle); border-radius: 12px; padding: 24px; margin-bottom: 18px; }
+/* Kartlar tek tek değil, yan sütun bütün olarak sabitleniyor — her kart ayrı
+   sticky olunca alttaki kart fiyat kartının ve rezervasyon düğmesinin üstüne
+   biniyordu. */
+@media (min-width: 861px) { .vc-layout > aside { position: sticky; top: 90px; align-self: start; } }
 .vc-info-row { border-top: 1px solid var(--border-subtle); padding: 11px 0; display: flex; justify-content: space-between; gap: 12px; font-size: 13.5px; }
 .vc-info-row:first-of-type { border-top: none; }
 .vc-info-row span:last-child { text-align: right; color: var(--text-secondary); }
