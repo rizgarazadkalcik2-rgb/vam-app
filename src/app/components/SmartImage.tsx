@@ -17,7 +17,7 @@ function isOptimizable(url: string): boolean {
   }
 }
 
-type Props = { src: string; alt: string; className?: string; style?: CSSProperties } & (
+type Props = { src: string; alt: string; className?: string; style?: CSSProperties; eager?: boolean } & (
   | { fill: true; sizes: string; width?: never; height?: never }
   | { fill?: false; width: number; height: number; sizes?: never }
 );
@@ -27,15 +27,17 @@ type Props = { src: string; alt: string; className?: string; style?: CSSProperti
  * girişi destekliyor. next/image yapılandırılmamış domain'ler için hata
  * fırlattığından, sadece Blob URL'leri optimize edilir — diğerleri eskisi
  * gibi düz <img> olarak render edilir (regresyon yok).
+ * `eager`: ilk ekranda görünen görseller için — tembel yüklemeyi kapatır.
  */
-export default function SmartImage({ src, alt, className, style, ...rest }: Props) {
+export default function SmartImage({ src, alt, className, style, eager, ...rest }: Props) {
+  const loading = eager ? "eager" : undefined;
   if (!isOptimizable(src)) {
     // eslint-disable-next-line @next/next/no-img-element
-    return <img src={src} alt={alt} className={className} style={style} />;
+    return <img src={src} alt={alt} loading={loading} className={className} style={style} />;
   }
   return rest.fill ? (
-    <Image src={src} alt={alt} fill sizes={rest.sizes} className={className} style={style} />
+    <Image src={src} alt={alt} fill sizes={rest.sizes} loading={loading} className={className} style={style} />
   ) : (
-    <Image src={src} alt={alt} width={rest.width} height={rest.height} className={className} style={style} />
+    <Image src={src} alt={alt} width={rest.width} height={rest.height} loading={loading} className={className} style={style} />
   );
 }

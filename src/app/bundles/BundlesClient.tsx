@@ -7,6 +7,10 @@ import { chip, t, type Lang } from "@/lib/dictionary";
 import { formatPrice, type Currency } from "@/lib/currency";
 import SmartImage from "@/app/components/SmartImage";
 
+// Az pakette filtre şeridi fotoğrafların önüne geçiyor; ancak liste bu sayıya
+// ulaşınca gösterilir.
+const MIN_BUNDLES_FOR_FILTERS = 8;
+
 const EXP_TYPES = ["Tümü", "Arkeoloji", "Tarih", "Doğa", "Kültür", "Gastronomi"];
 
 // Basit eşleştirme: bundle destinasyon ismi → deneyim tipi
@@ -69,6 +73,9 @@ export default function BundlesClient({
     return ["Tümü", ...Array.from(all).sort()];
   }, [bundles]);
 
+  const clearFilters = () => { setFilterDest("Tümü"); setFilterExp("Tümü"); };
+  const showFilterBar = bundles.length >= MIN_BUNDLES_FOR_FILTERS;
+
   return (
     <>
       <div className="vc-pagehead">
@@ -97,8 +104,17 @@ export default function BundlesClient({
         </p>
       </div>
 
+      {/* Ana sayfadaki arama ?dest= / ?exp= ile filtreli gelebilir — şerit gizliyken
+          de hangi filtrenin açık olduğu görünmeli ve kaldırılabilmeli. */}
+      {!showFilterBar && hasFilters && filtered.length > 0 && (
+        <div className="vc-route-filter">
+          <span>{[filterDest, filterExp].filter((f) => f !== "Tümü").map((f) => chip(f, lang)).join(" · ")}</span>
+          <button onClick={clearFilters}>{t("clear_filters", lang)}</button>
+        </div>
+      )}
+
       {/* Filtre şeridi */}
-      <div style={{
+      {showFilterBar && <div style={{
         maxWidth: 1100, margin: "0 auto", padding: "0 24px 20px",
         display: "flex", gap: 10, flexWrap: "wrap", alignItems: "center",
       }}>
@@ -127,7 +143,7 @@ export default function BundlesClient({
         ))}
         {hasFilters && (
           <button
-            onClick={() => { setFilterDest("Tümü"); setFilterExp("Tümü"); }}
+            onClick={clearFilters}
             style={{ fontSize: 12, color: "var(--color-primary)", background: "none", border: "none", cursor: "pointer", padding: "0 4px" }}>
             {t("clear_filters", lang)}
           </button>
@@ -135,14 +151,14 @@ export default function BundlesClient({
         <span style={{ marginInlineStart: "auto", fontSize: 12, color: "var(--text-muted)" }}>
           {filtered.length} {t("bundle_singular", lang)}
         </span>
-      </div>
+      </div>}
 
       {filtered.length === 0 ? (
         <div className="vc-empty">
           <div style={{ fontSize: 32, marginBottom: 12 }}>🔍</div>
           <div>{t("bundle_empty", lang)}</div>
           <button
-            onClick={() => { setFilterDest("Tümü"); setFilterExp("Tümü"); }}
+            onClick={clearFilters}
             style={{
               marginTop: 14, padding: "10px 20px", background: "var(--color-primary)",
               color: "#fff", border: "none", borderRadius: 6, fontSize: 13,
@@ -152,46 +168,54 @@ export default function BundlesClient({
           </button>
         </div>
       ) : (
-        <div className="vc-grid">
-          {filtered.map((raw) => {
+        <div className="vc-routes">
+          {filtered.map((raw, i) => {
             const b = localizeBundle(raw, lang);
             return (
-              <Link key={b.id} className="vc-card" href={`/bundles/${b.slug}`}>
-                <div className="vc-card-media">
+              <Link key={b.id} className="vc-route" href={`/bundles/${b.slug}`}>
+                <div className="vc-route-media">
                   {b.image_url ? (
                     <SmartImage
                       src={b.image_url}
                       alt={b.title}
                       fill
-                      sizes="(max-width: 600px) 100vw, (max-width: 900px) 50vw, 33vw"
+                      sizes="(max-width: 860px) 100vw, 620px"
+                      eager={i < 2}
                     />
                   ) : (
                     <span className="vc-card-letter">{b.title[0]}</span>
                   )}
-                  <span className="vc-card-tag">{b.nights} {t(b.nights === 1 ? "bundle_night_one" : "bundle_night", lang)}</span>
-                  {b.badge && (
-                    <span className="vc-card-tag vc-card-tag-gold" style={{ left: "auto", right: 10 }}>
-                      {b.badge}
-                    </span>
-                  )}
+                  {b.badge && <span className="vc-route-badge">{b.badge}</span>}
                 </div>
-                <div className="vc-card-body">
-                  <div className="vc-card-eyebrow">{t("bundle_card_eyebrow", lang)}</div>
-                  <div className="vc-card-title">{b.title}</div>
-                  <div className="vc-card-desc">{b.description}</div>
-                  <div className="vc-card-tags">
-                    {(b.destinations || []).map((dn) => (
-                      <span key={dn} className="vc-card-pill">{dn}</span>
-                    ))}
+                <div className="vc-route-body">
+                  <div className="vc-route-meta">
+                    {b.nights} {t(b.nights === 1 ? "bundle_night_one" : "bundle_night", lang)} · {b.nights + 1} {t("bundle_day", lang)}
                   </div>
-                  <div className="vc-card-price-row">
-                    <span className="vc-price">{formatPrice(Number(b.price), currency)}</span>
-                    {b.original_price && (
-                      <span className="vc-price-old">
-                        {formatPrice(Number(b.original_price), currency)}
-                      </span>
+                  <h2 className="vc-route-title">{b.title}</h2>
+                  <p className="vc-route-desc">{b.description}</p>
+                  <dl className="vc-route-facts">
+                    {(b.destinations || []).length > 0 && (
+                      <div>
+                        <dt>{t("bundle_route_title", lang)}</dt>
+                        <dd>{(b.destinations || []).join(" · ")}</dd>
+                      </div>
                     )}
-                    <span style={{ fontSize: 11, color: "var(--text-muted)" }}>{t("bundle_per_person", lang)}</span>
+                    {(b.includes || []).length > 0 && (
+                      <div>
+                        <dt>{t("bundle_includes_title", lang)}</dt>
+                        <dd>{(b.includes || []).join(" · ")}</dd>
+                      </div>
+                    )}
+                  </dl>
+                  <div className="vc-route-foot">
+                    <div className="vc-route-amount">
+                      <span className="vc-route-price">{formatPrice(Number(b.price), currency)}</span>
+                      {b.original_price && (
+                        <span className="vc-price-old">{formatPrice(Number(b.original_price), currency)}</span>
+                      )}
+                      <span className="vc-route-per">{t("bundle_per_person", lang)}</span>
+                    </div>
+                    <span className="vc-route-cta">{t("bundle_view_route", lang)}</span>
                   </div>
                 </div>
               </Link>
