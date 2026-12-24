@@ -106,7 +106,10 @@ export const DICT = {
 
   // Bundles listing
   bundle_eyebrow: { TR: "— Paket Koleksiyonu", DE: "— Paketkollektion", EN: "— Package Collection", KU: "— Berhevoka Pakêtan", CKB: "— کۆکراوەی پاکێج" },
-  bundle_h1: { TR: "Her Şey Dahil Rotalar", DE: "All-inclusive Routen", EN: "All-Inclusive Routes", KU: "Rêyên Her-Tiştî-Tê-De", CKB: "ڕێگاکانی هەمووشتێک-لەخۆدەگرێت" },
+  // "All-inclusive" denmiyor: paketlerde tam pansiyon yok, ifade özellikle
+  // Almanca okuyanlarda yanlış beklenti yaratıyordu.
+  bundle_h1: { TR: "Kültür Rotalarımız", DE: "Unsere Kulturreisen", EN: "Our Cultural Routes", KU: "Rêyên Me yên Çandî", CKB: "ڕێگا کەلتوورییەکانمان" },
+  bundle_view_route: { TR: "Rotayı gör →", DE: "Route ansehen →", EN: "View route →", KU: "Rê bibîne →", CKB: "ڕێگاکە ببینە ←" },
   bundle_lede: {
     TR: "Yerel operatörlerle revenue-share modeliyle hazırlanan, konaklama ve rehberlik dahil küratörlü paketler.",
     DE: "Kuratierte Pakete mit Unterkunft und Führung, entwickelt mit lokalen Partnern im Revenue-Share-Modell.",

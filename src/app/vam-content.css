@@ -155,6 +155,42 @@
 .vc-card-price-row { display: flex; align-items: baseline; gap: 8px; margin-top: 10px; }
 .vc-price { font-family: var(--font-display); font-size: 20px; font-weight: 700; color: var(--color-primary); }
 .vc-price-old { font-size: 13px; color: var(--text-muted); text-decoration: line-through; }
+/* /bundles — az sayıda rota için kart ızgarası yerine geniş, dönüşümlü satırlar */
+.vc-route-filter { max-width: 1100px; margin: 0 auto; padding: 12px 24px 0; display: flex; gap: 14px; align-items: center; font-size: 14px; color: var(--text-secondary); }
+.vc-route-filter button { background: none; border: none; padding: 8px 0; font: inherit; color: var(--color-primary); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.vc-routes { max-width: 1100px; margin: 0 auto; padding: 36px 24px 96px; display: grid; gap: 72px; }
+.vc-route { display: grid; grid-template-columns: 1.3fr 1fr; gap: 52px; align-items: center; }
+.vc-route:nth-child(even) { grid-template-columns: 1fr 1.3fr; }
+.vc-route:nth-child(even) .vc-route-media { order: 2; }
+.vc-route-media { position: relative; aspect-ratio: 3 / 2; border-radius: 10px; overflow: hidden; display: flex; align-items: center; justify-content: center; background: var(--ink-950); }
+.vc-route-media img { width: 100%; height: 100%; object-fit: cover; transition: transform 600ms ease; }
+.vc-route:hover .vc-route-media img { transform: scale(1.03); }
+.vc-route-badge { position: absolute; top: 16px; inset-inline-start: 16px; font-size: 12px; letter-spacing: 0.04em; padding: 5px 12px; border-radius: 4px; background: var(--gold-300); color: var(--ink-900); }
+.vc-route-meta { font-family: var(--font-label); font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--color-primary); margin-bottom: 12px; }
+.vc-route-title { font-family: var(--font-display); font-size: 36px; font-weight: 700; line-height: 1.12; margin-bottom: 12px; }
+.vc-route-desc { font-size: 15px; color: var(--text-secondary); margin-bottom: 20px; }
+.vc-route-facts { display: grid; gap: 10px; margin: 0 0 22px; font-size: 14px; }
+.vc-route-facts dt { font-size: 12px; color: var(--text-muted); }
+.vc-route-facts dd { margin: 0; }
+.vc-route-foot { display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: 10px 20px; padding-top: 18px; border-top: 1px solid var(--border-default); }
+.vc-route-amount { display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 10px; }
+/* Sağdan sola dilde (CKB) iki fiyatın rakam ve para birimi birbirine karışmasın */
+.vc-route-amount > .vc-route-price, .vc-route-amount > .vc-price-old { direction: ltr; unicode-bidi: isolate; }
+.vc-route-price { font-family: var(--font-display); font-size: 30px; font-weight: 700; line-height: 1; }
+.vc-route-per { font-size: 13px; color: var(--text-muted); }
+.vc-route-cta { font-size: 14px; font-weight: 600; color: var(--color-primary); }
+.vc-route:hover .vc-route-cta { text-decoration: underline; text-underline-offset: 4px; }
+@media (max-width: 860px) {
+  .vc-routes { padding: 24px 24px 64px; gap: 48px; }
+  .vc-route, .vc-route:nth-child(even) { grid-template-columns: 1fr; gap: 20px; }
+  .vc-route:nth-child(even) .vc-route-media { order: 0; }
+  .vc-route-title { font-size: 30px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .vc-route-media img { transition: none; }
+  .vc-route:hover .vc-route-media img { transform: none; }
+}
+
 .vc-empty { text-align: center; padding: 60px 24px; color: var(--text-muted); font-size: 14px; max-width: 1100px; margin: 0 auto; }
 
 .vc-hero { position: relative; height: 380px; display: flex; align-items: flex-end; color: #fff; overflow: hidden; }
