@@ -41,7 +41,7 @@ export default function VamNavbar({ lang = "TR", currency = "TRY" }: { lang?: La
         <LanguageSwitcher lang={lang} />
         <CurrencySwitcher currency={currency} />
       </div>
-      <Link className="vc-btn-cta" href="/paketler">
+      <Link className="vc-btn-cta" href="/bundles">
         {t("nav_cta", lang)}
       </Link>
 
