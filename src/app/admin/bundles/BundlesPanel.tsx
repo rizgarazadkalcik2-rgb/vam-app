@@ -375,7 +375,7 @@ export default function BundlesPanel({
                     <input
                       value={form.badge}
                       onChange={(e) => setForm({ ...form, badge: e.target.value })}
-                      placeholder="örn. Çok Satan, Yeni"
+                      placeholder="örn. Yeni"
                       style={inputStyle}
                     />
                   </div>

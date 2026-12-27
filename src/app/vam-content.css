@@ -252,8 +252,6 @@
 .vc-info-row { border-top: 1px solid var(--border-subtle); padding: 11px 0; display: flex; justify-content: space-between; gap: 12px; font-size: 13.5px; }
 .vc-info-row:first-of-type { border-top: none; }
 .vc-info-row span:last-child { text-align: right; color: var(--text-secondary); }
-.vc-rating-row { display: flex; align-items: center; gap: 8px; margin-bottom: 14px; font-size: 14px; }
-.vc-stars { color: var(--gold-400); }
 
 .vc-related-card { display: flex; gap: 12px; align-items: center; padding: 10px 0; border-top: 1px solid var(--border-subtle); }
 .vc-related-card:first-of-type { border-top: none; }

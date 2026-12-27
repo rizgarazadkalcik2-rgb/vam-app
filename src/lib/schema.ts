@@ -599,7 +599,6 @@ async function initSchema() {
         { num: "6", labelTr: "Dil Desteği", labelDe: "Sprachen", labelEn: "Languages Supported", labelKu: "Piştgiriya Ziman", labelCkb: "پشتگیریی زمان" },
         { num: "48+", labelTr: "Destinasyon", labelDe: "Destinationen", labelEn: "Destinations", labelKu: "Cihên Gerê", labelCkb: "شوێنی گەشتیاری" },
         { num: "120+", labelTr: "Yerel Rehber", labelDe: "Lokale Guides", labelEn: "Local Guides", labelKu: "Rêberên Herêmî", labelCkb: "ڕابەری هەرێمی" },
-        { num: "4.8★", labelTr: "Ortalama Puan", labelDe: "Durchschnittsbewertung", labelEn: "Average Rating", labelKu: "Nirxa Navîn", labelCkb: "نرخاندنی ناوەند" },
       ];
       for (let i = 0; i < seedStats.length; i++) {
         const s = seedStats[i];
