@@ -1436,6 +1436,17 @@ function langTargetUrl(next) {
     const prefix = LANG_URL_PREFIXES[next];
     return !prefix ? basePath : (basePath === '/' ? '/' + prefix : '/' + prefix + basePath);
 }
+function initialLang() {
+    const m = document.cookie.match(/(?:^|;\s*)vam_lang=([^;]+)/);
+    const saved = m ? decodeURIComponent(m[1]) : null;
+    const fromUrl = PREFIX_TO_LANG[window.location.pathname.split('/')[1]];
+    if (fromUrl) {
+        if (saved !== fromUrl)
+            document.cookie = `vam_lang=${fromUrl};path=/;max-age=31536000;samesite=lax`;
+        return fromUrl;
+    }
+    return ['TR', 'DE', 'EN', 'KU', 'CKB'].includes(saved) ? saved : 'TR';
+}
 const DURATION_I18N = {
     '4 saat': { TR: '4 saat', DE: '4 Stunden', EN: '4 hours', KU: '4 saet', CKB: '٤ کاتژمێر' },
     '3 saat': { TR: '3 saat', DE: '3 Stunden', EN: '3 hours', KU: '3 saet', CKB: '٣ کاتژمێر' },
@@ -1526,13 +1537,7 @@ function CookieBanner({ lang }) {
             React.createElement("button", { type: "button", onClick: () => respond('accepted'), style: { padding: '9px 18px', background: '#c4522a', border: 'none', color: '#fff', borderRadius: 4, fontSize: 13, fontWeight: 600, cursor: 'pointer' } }, t('cookie_consent_accept', lang)))));
 }
 function App() {
-    const [activeLang, setActiveLang] = React.useState(() => {
-        if (typeof document === 'undefined')
-            return 'TR';
-        const m = document.cookie.match(/(?:^|;\s*)vam_lang=([^;]+)/);
-        const v = m ? decodeURIComponent(m[1]) : null;
-        return (v === 'DE' || v === 'TR' || v === 'EN' || v === 'KU' || v === 'CKB') ? v : 'TR';
-    });
+    const [activeLang, setActiveLang] = React.useState(initialLang);
     React.useEffect(() => { document.documentElement.lang = activeLang === 'DE' ? 'de' : activeLang === 'EN' ? 'en' : activeLang === 'KU' ? 'ku' : activeLang === 'CKB' ? 'ckb' : 'tr'; document.documentElement.dir = activeLang === 'CKB' ? 'rtl' : 'ltr'; }, [activeLang]);
     const [activeCurrency, setActiveCurrency] = React.useState(() => {
         if (typeof document === 'undefined')

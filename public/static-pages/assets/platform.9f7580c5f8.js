@@ -1594,6 +1594,17 @@ function langTargetUrl(next) {
     const prefix = LANG_URL_PREFIXES[next];
     return !prefix ? basePath : (basePath === '/' ? '/' + prefix : '/' + prefix + basePath);
 }
+function initialLang() {
+    const m = document.cookie.match(/(?:^|;\s*)vam_lang=([^;]+)/);
+    const saved = m ? decodeURIComponent(m[1]) : null;
+    const fromUrl = PREFIX_TO_LANG[window.location.pathname.split('/')[1]];
+    if (fromUrl) {
+        if (saved !== fromUrl)
+            document.cookie = `vam_lang=${fromUrl};path=/;max-age=31536000;samesite=lax`;
+        return fromUrl;
+    }
+    return ['TR', 'DE', 'EN', 'KU', 'CKB'].includes(saved) ? saved : 'TR';
+}
 function useScrolled(threshold = 60) {
     const [scrolled, setScrolled] = React.useState(false);
     React.useEffect(() => {
@@ -1692,13 +1703,7 @@ function CookieBanner({ lang }) {
 function App() {
     const [activeDest, setActiveDest] = React.useState('Tümü');
     const [activeFilter, setActiveFilter] = React.useState('Tümü');
-    const [activeLang, setActiveLang] = React.useState(() => {
-        if (typeof document === 'undefined')
-            return 'TR';
-        const m = document.cookie.match(/(?:^|;\s*)vam_lang=([^;]+)/);
-        const v = m ? decodeURIComponent(m[1]) : null;
-        return (v === 'DE' || v === 'TR' || v === 'EN' || v === 'KU' || v === 'CKB') ? v : 'TR';
-    });
+    const [activeLang, setActiveLang] = React.useState(initialLang);
     React.useEffect(() => { document.documentElement.lang = activeLang === 'DE' ? 'de' : activeLang === 'EN' ? 'en' : activeLang === 'KU' ? 'ku' : activeLang === 'CKB' ? 'ckb' : 'tr'; document.documentElement.dir = activeLang === 'CKB' ? 'rtl' : 'ltr'; }, [activeLang]);
     const [activeCurrency, setActiveCurrency] = React.useState(() => {
         if (typeof document === 'undefined')
