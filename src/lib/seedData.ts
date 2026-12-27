@@ -1944,7 +1944,7 @@ export const SEED_BUNDLES: SeedBundle[] = [
       "Van"
     ],
     "price": 18400,
-    "originalPrice": 22000,
+    "originalPrice": null,
     "includes": [
       "4★ Otel",
       "Transfer",
@@ -2065,7 +2065,7 @@ export const SEED_BUNDLES: SeedBundle[] = [
       "Kahta"
     ],
     "price": 9600,
-    "originalPrice": 11200,
+    "originalPrice": null,
     "includes": [
       "3★ Otel",
       "Transfer",
