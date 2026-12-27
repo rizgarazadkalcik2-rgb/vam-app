@@ -97,7 +97,6 @@ export const DICT = {
   dest_living_lede: { TR: "Bu topraklarda bugün kim yaşıyor, ne pişiriyor, ne söylüyor.", DE: "Wer heute auf diesem Boden lebt, was gekocht und was erzählt wird.", EN: "Who lives on this land today — what they cook, what they tell.", KU: "Îro li ser vê axê kî dijî, çi dipêje, çi dibêje.", CKB: "ئەمڕۆ کێ لەم خاکەدا دەژی، چی لێدەنێت، چی دەگێڕێتەوە." },
   dest_related_title: { TR: "İlgili Destinasyonlar", DE: "Ähnliche Destinationen", EN: "Related Destinations", KU: "Cihên Girêdayî", CKB: "شوێنە پەیوەندیدارەکان" },
   dest_related_bundles_btn: { TR: "İlgili Paketleri Gör", DE: "Passende Pakete ansehen", EN: "View Matching Packages", KU: "Pakêtên Girêdayî Bibîne", CKB: "پاکێجە پەیوەندیدارەکان ببینە" },
-  dest_reviews_suffix: { TR: "değerlendirme", DE: "Bewertungen", EN: "reviews", KU: "nirxandin", CKB: "هەڵسەنگاندن" },
   dest_location: { TR: "Konum", DE: "Lage", EN: "Location", KU: "Cîwar", CKB: "شوێن" },
   dest_nearest_city: { TR: "En Yakın Şehir", DE: "Nächste Stadt", EN: "Nearest City", KU: "Bajarê Herî Nêzîk", CKB: "نزیکترین شار" },
   dest_duration: { TR: "Önerilen Süre", DE: "Empfohlene Dauer", EN: "Recommended Duration", KU: "Dema Pêşniyarkirî", CKB: "ماوەی پێشنیارکراو" },

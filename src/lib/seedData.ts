@@ -151,8 +151,8 @@ export const SEED_DESTINATIONS: SeedDestination[] = [
       "Arkeoloji"
     ],
     "imageUrl": "/images/destinations/gobeklitepe.webp",
-    "rating": 4.9,
-    "reviews": 312,
+    "rating": null,
+    "reviews": null,
     "history": [
       "Göbeklitepe, Şanlıurfa'nın yaklaşık 15 kilometre kuzeydoğusunda, Örencik köyü yakınında yer alan bir tepe üzerindeki arkeolojik alandır. Yapıların M.Ö. 9600-7300 yılları arasına, yani günümüzden aşağı yukarı 11-12 bin yıl öncesine tarihlendiği düşünülüyor — bu da onu bilinen en eski anıtsal tapınak kompleksi yapıyor.",
       "Alan ilk kez 1963'te İstanbul ve Chicago üniversitelerinin ortak yüzey araştırmasında fark edildi, ancak gerçek önemi 1995'te Alman arkeolog Klaus Schmidt'in başlattığı kazılarla ortaya çıktı. Schmidt'in bulguları, o döneme kadar kabul gören \"önce tarım, sonra tapınak\" sıralamasını tersine çevirdi: burada henüz tarım ve yerleşik hayat başlamadan, avcı-toplayıcı topluluklar tarafından inşa edilmiş anıtsal yapılar bulundu.",
@@ -273,8 +273,8 @@ export const SEED_DESTINATIONS: SeedDestination[] = [
       "Arkeoloji"
     ],
     "imageUrl": "/images/destinations/catalhoyuk.jpg",
-    "rating": 4.5,
-    "reviews": 72,
+    "rating": null,
+    "reviews": null,
     "history": [
       "Çatalhöyük, Konya'nın Çumra ilçesinde, Güney Anadolu Platosu'nda yer alan ve iki höyükten (Doğu ve Batı) oluşan bir Neolitik yerleşim alanıdır. Doğu Höyük M.Ö. 7400-6200 yılları arasına tarihlenen 18 yerleşim katmanı barındırıyor; Batı Höyük ise M.Ö. 6200-5200 arasındaki Kalkolitik döneme ait.",
       "Yerleşim ilk olarak 1958'de İngiliz arkeolog James Mellaart ve ekibi tarafından keşfedildi; 1961-1965 arasında yapılan kazılar 160'tan fazla evin kalıntısını ortaya çıkardı. Çatalhöyük, aynı bölgede 2.000 yıldan uzun süre devam eden bir yerleşimin, köyden kentsel hayata geçişin nadir kanıtlarından birini sunduğu için 2012'de UNESCO Dünya Mirası Listesi'ne alındı."
@@ -395,8 +395,8 @@ export const SEED_DESTINATIONS: SeedDestination[] = [
       "Tarih"
     ],
     "imageUrl": "/images/destinations/harran.jpg",
-    "rating": 4.6,
-    "reviews": 98,
+    "rating": null,
+    "reviews": null,
     "history": [
       "Harran, Şanlıurfa'nın güneyinde, Suriye sınırına yakın bir ilçedir. Sümer ve Akatça'da \"kervan / seyahat yolu\" anlamına gelen adıyla, antik çağda Anadolu-Suriye-Mezopotamya ticaret yollarının kesişim noktasında yer alıyordu. Sümerler, Asurlular, Babilliler ve Hititler döneminden beri yerleşim gören Harran, 744 yılında kısa süreliğine Emevi Devleti'nin başkenti oldu.",
       "Şehir, ortaçağda önemli bir bilim merkeziydi; Harran Üniversitesi'nin adı da bu mirası yaşatıyor. Bugün en çok, M.Ö. 6. yüzyıla kadar uzanan tarihiyle dünyanın en eski konik kubbeli ev geleneklerinden birini koruyan kümbet evleriyle tanınıyor."
@@ -520,8 +520,8 @@ export const SEED_DESTINATIONS: SeedDestination[] = [
       "Mimari"
     ],
     "imageUrl": "/images/destinations/diyarbakir.jpg",
-    "rating": 4.7,
-    "reviews": 158,
+    "rating": null,
+    "reviews": null,
     "history": [
       "Diyarbakır'ın tarihi çekirdeği İçkale'deki Amida Höyük, kentte kesintisiz yerleşimin M.Ö. 6. binyıla kadar uzandığını gösteriyor. Bilinen en eski savunma yapıları M.Ö. 4. binyılda Hurriler tarafından inşa edilmiş; bugün gördüğümüz surların temelleri ise Roma İmparatoru II. Konstantinus döneminde (4. yüzyıl) atıldı.",
       "Sonraki yüzyıllarda kent sırasıyla Roma, Sasani, Bizans, Emevi, Abbasi, Mervani, Selçuklu, Artuklu, Akkoyunlu, Safevi ve Osmanlı hakimiyetlerinden geçti — her biri surlara ve şehre kendi izini bıraktı. Diyarbakır Kalesi ve Hevsel Bahçeleri, 2015'te UNESCO Dünya Mirası Listesi'ne \"kültürel peyzaj alanı\" olarak kaydedildi."
@@ -645,8 +645,8 @@ export const SEED_DESTINATIONS: SeedDestination[] = [
       "Kültür"
     ],
     "imageUrl": "/images/destinations/mardin.jpg",
-    "rating": 4.8,
-    "reviews": 241,
+    "rating": null,
+    "reviews": null,
     "history": [
       "Mardin, Mardin-Midyat eşiğinin güney yamaçlarında, Mezopotamya ovasına bakan stratejik bir sırt üzerinde kurulu. Adından ilk kez 4. yüzyılda bahsedilse de, tepenin güney kesiminde tarih öncesi izlere de rastlanmış. Şehir tarih boyunca farklı din ve halkların (Müslüman, Süryani Hristiyan, Ermeni, Yahudi) bir arada yaşadığı bir merkez oldu.",
       "Şehrin en görkemli yapılarından Zinciriye (Sultan İsa) Medresesi, 1385'te Artuklu Beyi Necmeddin İsa tarafından tamamlandı. Mardin'e 5 km uzaklıktaki Deyrulzafaran Manastırı ise 4. yüzyılda kuruldu ve 1293-1932 arasında Süryani Kadim Kilisesi'nin patriklik merkezi olarak hizmet verdi."
@@ -771,8 +771,8 @@ export const SEED_DESTINATIONS: SeedDestination[] = [
       "Arkeoloji"
     ],
     "imageUrl": "/images/destinations/nemrut-dagi.jpg",
-    "rating": 4.9,
-    "reviews": 204,
+    "rating": null,
+    "reviews": null,
     "history": [
       "Nemrut Dağı'nın 2.100 metreyi aşan zirvesindeki anıt, Kommagene Krallığı'nın hükümdarı I. Antiokhos (M.Ö. 70-31) tarafından, hem kendi mezarı hem de tanrılara adanmış bir kutsal alan (hierothesion) olarak inşa ettirildi. Kommagene, Helenistik Yunan ve Pers kültürlerinin kesiştiği bir krallıktı; bu yüzden Antiokhos, tanrıları hem Yunan hem Pers adlarıyla birlikte andırdı.",
       "Zirvedeki devasa heykeller 1881'de yeniden keşfedildi. Anıt 1987'de UNESCO Dünya Mirası Listesi'ne alındı."
@@ -897,8 +897,8 @@ export const SEED_DESTINATIONS: SeedDestination[] = [
       "Tarih"
     ],
     "imageUrl": "/images/destinations/van-kalesi.jpg",
-    "rating": 4.7,
-    "reviews": 186,
+    "rating": null,
+    "reviews": null,
     "history": [
       "Van Kalesi, Van Gölü kıyısında, Urartu Krallığı (M.Ö. 9. yüzyıl civarı) döneminden kalma bir kayalık kale. Urartular kendilerini \"Biaineli\" olarak anıyordu — Van adı da bu kökten geliyor. Kale, çivi yazılı kaya kitabeleriyle Urartu döneminin önemli yazılı kaynaklarından birini barındırıyor.",
       "Kalenin eteğindeki Eski Van Şehri, 20. yüzyıl başındaki olaylar sırasında büyük ölçüde tahrip oldu ve bugün büyük kısmı harabe halinde."
@@ -1951,7 +1951,7 @@ export const SEED_BUNDLES: SeedBundle[] = [
       "Rehber",
       "Kahvaltı"
     ],
-    "badge": "Çok Satan",
+    "badge": null,
     "translations": {
       "DE": {
         "title": "Ostanatolische Erbe-Route",
@@ -1961,8 +1961,7 @@ export const SEED_BUNDLES: SeedBundle[] = [
           "Transfer",
           "Reiseleiter",
           "Frühstück"
-        ],
-        "badge": "Bestseller"
+        ]
       },
       "EN": {
         "title": "Eastern Anatolia Heritage Route",
@@ -1972,8 +1971,7 @@ export const SEED_BUNDLES: SeedBundle[] = [
           "Transfer",
           "Guide",
           "Breakfast"
-        ],
-        "badge": "Best Seller"
+        ]
       },
       "KU": {
         "title": "Rêça Mîrata Anatolya Rojhilat",
@@ -1983,8 +1981,7 @@ export const SEED_BUNDLES: SeedBundle[] = [
           "Veguhastin",
           "Rêber",
           "Taştê"
-        ],
-        "badge": "Herî Firotî"
+        ]
       },
       "CKB": {
         "title": "ڕێچکەی میراتی ئەناتۆلیای ڕۆژهەڵات",
@@ -1994,8 +1991,7 @@ export const SEED_BUNDLES: SeedBundle[] = [
           "گواستنەوە",
           "ڕابەر",
           "نانی بەیانی"
-        ],
-        "badge": "زۆرترین فرۆش"
+        ]
       }
     }
   },

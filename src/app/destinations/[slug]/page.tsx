@@ -81,7 +81,6 @@ export default async function DestinationDetailPage({
         ...(d.latitude != null && d.longitude != null
           ? { geo: { "@type": "GeoCoordinates", latitude: d.latitude, longitude: d.longitude } }
           : {}),
-        ...(d.rating ? { aggregateRating: { "@type": "AggregateRating", ratingValue: d.rating, reviewCount: d.reviews || 1 } } : {}),
       },
     ],
   };
@@ -170,12 +169,6 @@ export default async function DestinationDetailPage({
 
         <aside>
           <div className="vc-sidebar-card">
-            {d.rating && (
-              <div className="vc-rating-row">
-                <span className="vc-stars">★ {d.rating}</span>
-                <span style={{ color: "var(--text-muted)" }}>({d.reviews || 0} {t("dest_reviews_suffix", lang)})</span>
-              </div>
-            )}
             {d.visit_location && (
               <div className="vc-info-row">
                 <span>{t("dest_location", lang)}</span>

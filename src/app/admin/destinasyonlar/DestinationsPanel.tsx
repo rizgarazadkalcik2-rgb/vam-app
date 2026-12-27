@@ -733,30 +733,6 @@ export default function DestinationsPanel({
                   style={inputStyle}
                 />
               </div>
-              <div>
-                <label style={labelStyle}>Puan (1-5, opsiyonel)</label>
-                <input
-                  type="number"
-                  min={1}
-                  max={5}
-                  step="0.1"
-                  value={form.rating}
-                  onChange={(e) => setForm({ ...form, rating: e.target.value })}
-                  placeholder="4.9"
-                  style={inputStyle}
-                />
-              </div>
-              <div>
-                <label style={labelStyle}>Değerlendirme Sayısı (opsiyonel)</label>
-                <input
-                  type="number"
-                  min={0}
-                  value={form.reviews}
-                  onChange={(e) => setForm({ ...form, reviews: e.target.value })}
-                  placeholder="312"
-                  style={inputStyle}
-                />
-              </div>
             </div>
 
             <div style={{ marginBottom: 14 }}>
