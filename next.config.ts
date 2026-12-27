@@ -1,19 +1,8 @@
 import type { NextConfig } from "next";
 
-// GÜVENLİK: 'unsafe-eval' sadece 3 statik bundler sayfasının (/, /about,
-// /experiences) tarayıcı-içi Babel Standalone JSX derlemesi için gerekli —
-// bu sayfalar eval()/Function() kullanarak JSX'i çalışma zamanında derliyor.
-// Next.js'in kendi derlenmiş bundle'ları (admin paneli, giriş, rezervasyon
-// formu, API route'ları dahil TÜM diğer sayfalar) asla eval() çağırmaz.
-// Önceden bu direktif SİTE GENELİNDE açıktı — en yüksek değerli saldırı
-// yüzeyi olan admin/giriş sayfalarını gereksiz yere zayıflatıyordu (bir XSS
-// enjeksiyon noktası bulunursa 'unsafe-eval', sınırlı bir string enjeksiyonunu
-// tam kod çalıştırmaya çevirebilir). Aşağıda genel politika 'unsafe-eval'
-// OLMADAN tanımlanıyor; sadece 3 statik sayfa için ayrı, daha gevşek bir
-// politika ekleniyor (bkz. headers() içindeki route'a özel girdiler) —
-// Next.js aynı header anahtarı için örtüşen path'lerde SONRAKİ eşleşmeyi
-// kullanır (üzerine yazar, birleştirmez); bu, npm run build + npm start ile
-// doğrudan HTTP başlıkları okunarak doğrulandı.
+// GÜVENLİK: 'unsafe-eval' hiçbir sayfada açık değil. Eskiden 3 statik sayfa
+// (/, /about, /experiences) JSX'i tarayıcıda Babel ile derlediği için buna
+// muhtaçtı; artık scripts/build-static-pages.mjs önceden derliyor.
 //
 // 'unsafe-inline' script-src'de site genelinde kalıyor — Next.js App
 // Router'ın kendi hydration/streaming script'leri nonce olmadan buna
@@ -30,23 +19,6 @@ const STRICT_CSP =
   "worker-src 'self' blob:; " +
   "frame-ancestors 'none';";
 
-const STATIC_PAGE_CSP =
-  "default-src 'self'; " +
-  "script-src 'self' 'unsafe-inline' 'unsafe-eval' blob:; " +
-  "style-src 'self' 'unsafe-inline'; " +
-  // DİKKAT: buradaki blob: ZORUNLU ve STRICT_CSP'dekinden farkı budur.
-  // Bu 3 sayfa fontlarını base64 manifestten URL.createObjectURL ile blob:
-  // URL'e çeviriyor. blob: olmadan CSP her @font-face'i engelliyordu ve
-  // vitrin sayfaları Georgia'ya düşüyordu (canlıda ölçüldü: 27 font
-  // "error", 72 CSP ihlali, Cormorant/Cinzel/Outfit üçü de yüklenmiyor).
-  // STRICT_CSP'ye EKLEME — oradaki sayfalar fontları /fonts/*.woff2'den
-  // self-host ediyor, blob:'a ihtiyaçları yok.
-  "font-src 'self' data: blob:; " +
-  "img-src 'self' data: blob: https:; " +
-  "connect-src 'self' https:; " +
-  "worker-src 'self' blob:; " +
-  "frame-ancestors 'none';";
-
 const securityHeaders = [
   { key: "X-Frame-Options", value: "DENY" },
   { key: "X-Content-Type-Options", value: "nosniff" },
@@ -56,18 +28,16 @@ const securityHeaders = [
   { key: "Content-Security-Policy", value: STRICT_CSP },
 ];
 
-// 3 statik bundler sayfası (/, /about, /experiences) için başlık seti.
+// 3 statik sayfa (/, /about, /experiences) için başlık seti.
 // DİKKAT: bu sayfalar public/static-pages/... altına rewrite edildiği için
 // yukarıdaki "/:path*" girdisi bunlara UYGULANMIYOR (canlıda doğrulandı:
 // HSTS başlığı bu 3 sayfada eksikti, diğerlerinde vardı). Bu yüzden genel
-// güvenlik başlıklarını burada tekrar ediyoruz; sadece CSP'yi Babel
-// Standalone'un ihtiyaç duyduğu gevşek sürümüyle değiştiriyoruz.
+// güvenlik başlıklarını burada tekrar ediyoruz.
 const staticPageHeaders = [
-  ...securityHeaders.filter((h) => h.key !== "Content-Security-Policy"),
+  ...securityHeaders,
   // Bu sayfalar deploy sonrası CDN'de eski halleriyle takılı kalabiliyordu —
   // "must-revalidate" her istekte orijinle doğrulama yapılmasını zorunlu kılar.
   { key: "Cache-Control", value: "public, max-age=0, must-revalidate" },
-  { key: "Content-Security-Policy", value: STATIC_PAGE_CSP },
 ];
 
 const SITE_URL = "https://visitvam.com";
@@ -79,9 +49,8 @@ const LANG_PREFIXES = ["de", "en", "ku", "ckb"] as const;
 //
 // NEDEN: next.config headers()/rewrites() isteğin GELDİĞİ yolu görür,
 // middleware'in rewrite ettiği hâlini değil. Yani "/" kuralı "/de"ye
-// uygulanmıyordu ve /de, /de/about, /ckb ... STRICT_CSP alıyordu —
-// canlıda ölçüldü. Statik sayfaların gevşek CSP'si ve must-revalidate'i
-// bu varyantlara hiç ulaşmıyordu.
+// uygulanmıyordu; statik sayfaların must-revalidate'i bu varyantlara hiç
+// ulaşmıyordu (canlıda ölçüldü).
 //
 // Canonical da buradan veriliyor: üç statik dosya beş dile birden hizmet
 // ettiği için HTML içine gömülü tek bir canonical zorunlu olarak yanlıştı
@@ -114,7 +83,13 @@ const nextConfig: NextConfig = {
         source: "/:path*",
         headers: securityHeaders,
       },
-      // 3 statik bundler sayfası × 5 dil — bkz. staticPageVariants() notu.
+      // Dosya adlarında içerik hash'i veya sürüm var, içerik değişince ad da
+      // değişir — bu yüzden süresiz önbelleklenebilir.
+      {
+        source: "/static-pages/assets/:path*",
+        headers: [{ key: "Cache-Control", value: "public, max-age=31536000, immutable" }],
+      },
+      // 3 statik sayfa × 5 dil — bkz. staticPageVariants() notu.
       ...staticPageVariants().map(({ source, canonical }) => ({
         source,
         headers: [

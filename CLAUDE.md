@@ -18,12 +18,13 @@ Kültürel turizm platformu, Avrupa diasporası pazarını hedefliyor. Bu dosyay
 ### 1. Yanlış veritabanı importu
 `@neondatabase/serverless` proje içinde mevcut ama **geçerli bir env değişkenine bağlı değil** ve **sessizce başarısız olur** (hata fırlatmaz, sadece çalışmaz). Her zaman `@vercel/postgres` kullan. Eğer bir dosyada `@neondatabase/serverless` importu görürsen bunu bir hata olarak işaretle, düzeltmeden geçme.
 
-### 2. Statik sayfa mimarisi (/platform, /experiences, /about)
-Bu üç sayfa normal Next.js sayfası **DEĞİL**. `public/static-pages/` altında double-JSON-encoded JSX olarak saklanıyor ve tarayıcıda Babel Standalone ile derleniyor.
-- Bu dosyaları **asla doğrudan düz metin editörü mantığıyla düzenleme.**
-- Düzenleme öncesi decode, düzenleme sonrası re-encode gerekiyor (Python pipeline).
-- Re-encode sırasında **forward-slash escaping zorunlu** — atlanırsa sayfa production'da bozulur.
-- Bu sayfalarda değişiklik istendiğinde önce mevcut decode/encode scriptini proje içinde ara (yoksa oluşturmadan önce Rizgar'a sor).
+### 2. Statik sayfa mimarisi (/, /experiences, /about)
+Bu üç sayfa normal Next.js sayfası **DEĞİL**. Kaynakları `static-pages-src/` altında düz metin HTML + JSX olarak durur, önceden derlenir.
+- Düzenleme yeri: `static-pages-src/<sayfa>.html` (ana sayfa = `platform`). Ortak bileşenler: `<sayfa>.design-system.js`.
+- Düzenledikten sonra **`npm run build:static` çalıştır** ve üretilen `public/static-pages/` dosyalarını kaynakla birlikte commit et. `next build` bunu kendiliğinden yapmaz.
+- `public/static-pages/` altını **asla elle düzenleme**, bir sonraki derlemede ezilir.
+- Güncellik kontrolü: `npm run build:static -- --check`.
+- `scripts/static_page_codec.py` eski (gömülü) biçim içindir, yeni dosyalarda çalışmaz.
 
 ### 3. Geri dönüşü olmayan işlemler
 - `git push`, force push, branch silme gibi geri dönüşü zor işlemler öncesi her zaman onay iste.

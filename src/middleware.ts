@@ -154,6 +154,6 @@ export function middleware(request: NextRequest) {
 export const config = {
   matcher: [
     // Run on everything except static assets, API routes, and Next internals.
-    "/((?!_next/static|_next/image|api|favicon.ico|.*\\.(?:png|jpg|jpeg|svg|webp|ico|txt|xml|webmanifest)$).*)",
+    "/((?!_next/static|_next/image|static-pages/assets|api|favicon.ico|.*\\.(?:png|jpg|jpeg|svg|webp|ico|txt|xml|webmanifest)$).*)",
   ],
 };
