@@ -596,9 +596,8 @@ async function initSchema() {
     if (Number(statsCount[0].count) === 0) {
       const seedStats = [
         { num: "12.000", labelTr: "Yıllık Tarih", labelDe: "Jahre Geschichte", labelEn: "Years of History", labelKu: "Salên Dîrokê", labelCkb: "ساڵانی مێژوو" },
-        { num: "6", labelTr: "Dil Desteği", labelDe: "Sprachen", labelEn: "Languages Supported", labelKu: "Piştgiriya Ziman", labelCkb: "پشتگیریی زمان" },
-        { num: "48+", labelTr: "Destinasyon", labelDe: "Destinationen", labelEn: "Destinations", labelKu: "Cihên Gerê", labelCkb: "شوێنی گەشتیاری" },
-        { num: "120+", labelTr: "Yerel Rehber", labelDe: "Lokale Guides", labelEn: "Local Guides", labelKu: "Rêberên Herêmî", labelCkb: "ڕابەری هەرێمی" },
+        { num: "5", labelTr: "Dil Desteği", labelDe: "Sprachen", labelEn: "Languages Supported", labelKu: "Piştgiriya Ziman", labelCkb: "پشتگیریی زمان" },
+        { num: "15", labelTr: "Destinasyon", labelDe: "Destinationen", labelEn: "Destinations", labelKu: "Cihên Gerê", labelCkb: "شوێنی گەشتیاری" },
       ];
       for (let i = 0; i < seedStats.length; i++) {
         const s = seedStats[i];
