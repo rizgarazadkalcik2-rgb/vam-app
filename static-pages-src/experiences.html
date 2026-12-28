@@ -1163,6 +1163,8 @@ body::after {
 .section { padding: var(--section-v) var(--gutter); }
 .section-sand { background: var(--sand-100); }
 .exp-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 22px; }
+.exp-link { display: block; color: inherit; text-decoration: none; border-radius: var(--radius-card); }
+.exp-link:focus-visible { outline: 2px solid var(--color-primary); outline-offset: 3px; }
 .exp-empty { grid-column: 1 / -1; text-align: center; padding: 60px 20px; font-size: 14px; color: var(--text-muted); }
 .footer { background: var(--warm-black); padding: clamp(40px,5vw,60px) var(--gutter) clamp(24px,3vw,36px); border-top: 1px solid rgba(255,255,255,0.05); }
 .footer-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px,1fr)); gap: clamp(24px,4vw,48px); padding-bottom: 36px; border-bottom: 1px solid rgba(255,255,255,0.05); }
@@ -1312,16 +1314,17 @@ function expDuration(key, lang) {
   const entry = DURATION_I18N[key];
   return (entry && (entry[lang] || entry.TR)) || key;
 }
+// dest: kartın açtığı destinasyon sayfası (/destinations/<dest>).
 const EXPERIENCES = [
-  { id:1, title:{ TR:'Göbeklitepe Gün Batımı Turu', DE:'Göbeklitepe Sonnenuntergangstour', EN:'Göbeklitepe Sunset Tour', KU:'Gera Roavabûnê ya Göbeklitepeyê', CKB:'گەشتی ڕۆژئاوابوونی گۆبەکلیتەپە' }, image:'imgGobeklitepe', location:'Şanlıurfa', duration:'4 saat', price:850, tags:['Arkeoloji'], badge:'UNESCO', gradientIndex:0 },
-  { id:2, title:{ TR:'Van Gölü & Akdamar Adası', DE:'Vansee & Akdamar-Insel', EN:'Lake Van & Akdamar Island', KU:'Gola Wanê & Girava Akdamarê', CKB:'دەریاچەی وان و دوورگەی ئاقدامار' }, image:'imgVan', location:'Van', duration:'Tam Gün', price:1200, tags:['Doğa'], featured:true, gradientIndex:1 },
-  { id:3, title:{ TR:'Mardin Eski Şehir Yürüyüşü', DE:'Mardin Altstadt-Spaziergang', EN:'Mardin Old City Walking Tour', KU:'Meşa Bajarê Kevn ê Mêrdînê', CKB:'پیاسەی شاری کۆنی ماردین' }, image:'imgMardin', location:'Mardin', duration:'3 saat', price:650, tags:['Tarih'], gradientIndex:2 },
-  { id:4, title:{ TR:'Harran Köyü & Kümbet Evleri', DE:'Dorf Harran & Bienenkorbhäuser', EN:'Harran Village & Beehive Houses', KU:'Gundê Xerranê & Malên Kolik', CKB:'گوندی حەڕان و ماڵە بەشێوە شانە' }, image:'imgHarran', location:'Şanlıurfa', duration:'5 saat', price:780, tags:['Kültür'], gradientIndex:3 },
-  { id:5, title:{ TR:'Nemrut Dağı Gün Doğumu Tırmanışı', DE:'Nemrut-Berg Sonnenaufgangswanderung', EN:'Mount Nemrut Sunrise Climb', KU:'Hilkişîna Rojhilatina Rojê ya Çiyayê Nemrûdê', CKB:'هەورازبوونی خۆرهەڵاتنی کێوی نەمرود' }, image:'imgNemrut', location:'Adıyaman', duration:'Tam Gün', price:1100, tags:['Arkeoloji'], badge:'UNESCO', gradientIndex:0 },
-  { id:6, title:{ TR:'Çatalhöyük Neolitik Kazı Turu', DE:'Çatalhöyük Neolithikum-Ausgrabungstour', EN:'Çatalhöyük Neolithic Excavation Tour', KU:'Gera Kolana Neolîtîk a Çatalhöyükê', CKB:'گەشتی کۆڵانەوەی نیۆلیتی چاتاڵهۆیوک' }, image:'imgCatalhoyuk', location:'Konya', duration:'Yarım Gün', price:700, tags:['Arkeoloji'], gradientIndex:1 },
-  { id:7, title:{ TR:'Diyarbakır Surları & Hevsel Bahçeleri', DE:'Stadtmauern von Diyarbakır & Hevsel-Gärten', EN:'Diyarbakır City Walls & Hevsel Gardens', KU:'Sûrên Amedê & Baxçeyên Hewselê', CKB:'شووراکانی ئامەد و باخچەکانی حەڤسەل' }, image:'imgDiyarbakir', location:'Diyarbakır', duration:'3 saat', price:600, tags:['Tarih'], gradientIndex:2 },
-  { id:8, title:{ TR:'Mardin Mutfağı: Taş Konakta Akşam', DE:'Mardin-Küche: Abend im Steinhaus', EN:'Mardin Cuisine: Evening at a Stone Mansion', KU:'Xwarina Mêrdînê: Êvar li Konaka Kevir', CKB:'چێشتی ماردین: ئێوارە لە کۆشکێکی بەردین' }, image:null, location:'Mardin', duration:'Akşam', price:950, tags:['Gastronomi'], gradientIndex:0 },
-  { id:9, title:{ TR:'Dicle Vadisi & Hasankeyf Tekne Turu', DE:'Tigristal & Hasankeyf-Bootstour', EN:'Tigris Valley & Hasankeyf Boat Tour', KU:'Newala Dîcleyê & Gera Keştiyê ya Heskîfê', CKB:'دۆڵی دیجلە و گەشتی بەلەمی حەسەنکێف' }, image:null, location:'Batman', duration:'Tam Gün', price:1050, tags:['Doğa'], gradientIndex:1 },
+  { id:1, dest:'gobeklitepe', title:{ TR:'Göbeklitepe Gün Batımı Turu', DE:'Göbeklitepe Sonnenuntergangstour', EN:'Göbeklitepe Sunset Tour', KU:'Gera Roavabûnê ya Göbeklitepeyê', CKB:'گەشتی ڕۆژئاوابوونی گۆبەکلیتەپە' }, image:'imgGobeklitepe', location:'Şanlıurfa', duration:'4 saat', price:850, tags:['Arkeoloji'], badge:'UNESCO', gradientIndex:0 },
+  { id:2, dest:'van-kalesi', title:{ TR:'Van Gölü & Akdamar Adası', DE:'Vansee & Akdamar-Insel', EN:'Lake Van & Akdamar Island', KU:'Gola Wanê & Girava Akdamarê', CKB:'دەریاچەی وان و دوورگەی ئاقدامار' }, image:'imgVan', location:'Van', duration:'Tam Gün', price:1200, tags:['Doğa'], featured:true, gradientIndex:1 },
+  { id:3, dest:'mardin', title:{ TR:'Mardin Eski Şehir Yürüyüşü', DE:'Mardin Altstadt-Spaziergang', EN:'Mardin Old City Walking Tour', KU:'Meşa Bajarê Kevn ê Mêrdînê', CKB:'پیاسەی شاری کۆنی ماردین' }, image:'imgMardin', location:'Mardin', duration:'3 saat', price:650, tags:['Tarih'], gradientIndex:2 },
+  { id:4, dest:'harran', title:{ TR:'Harran Köyü & Kümbet Evleri', DE:'Dorf Harran & Bienenkorbhäuser', EN:'Harran Village & Beehive Houses', KU:'Gundê Xerranê & Malên Kolik', CKB:'گوندی حەڕان و ماڵە بەشێوە شانە' }, image:'imgHarran', location:'Şanlıurfa', duration:'5 saat', price:780, tags:['Kültür'], gradientIndex:3 },
+  { id:5, dest:'nemrut-dagi', title:{ TR:'Nemrut Dağı Gün Doğumu Tırmanışı', DE:'Nemrut-Berg Sonnenaufgangswanderung', EN:'Mount Nemrut Sunrise Climb', KU:'Hilkişîna Rojhilatina Rojê ya Çiyayê Nemrûdê', CKB:'هەورازبوونی خۆرهەڵاتنی کێوی نەمرود' }, image:'imgNemrut', location:'Adıyaman', duration:'Tam Gün', price:1100, tags:['Arkeoloji'], badge:'UNESCO', gradientIndex:0 },
+  { id:6, dest:'catalhoyuk', title:{ TR:'Çatalhöyük Neolitik Kazı Turu', DE:'Çatalhöyük Neolithikum-Ausgrabungstour', EN:'Çatalhöyük Neolithic Excavation Tour', KU:'Gera Kolana Neolîtîk a Çatalhöyükê', CKB:'گەشتی کۆڵانەوەی نیۆلیتی چاتاڵهۆیوک' }, image:'imgCatalhoyuk', location:'Konya', duration:'Yarım Gün', price:700, tags:['Arkeoloji'], gradientIndex:1 },
+  { id:7, dest:'diyarbakir', title:{ TR:'Diyarbakır Surları & Hevsel Bahçeleri', DE:'Stadtmauern von Diyarbakır & Hevsel-Gärten', EN:'Diyarbakır City Walls & Hevsel Gardens', KU:'Sûrên Amedê & Baxçeyên Hewselê', CKB:'شووراکانی ئامەد و باخچەکانی حەڤسەل' }, image:'imgDiyarbakir', location:'Diyarbakır', duration:'3 saat', price:600, tags:['Tarih'], gradientIndex:2 },
+  { id:8, dest:'mardin', title:{ TR:'Mardin Mutfağı: Taş Konakta Akşam', DE:'Mardin-Küche: Abend im Steinhaus', EN:'Mardin Cuisine: Evening at a Stone Mansion', KU:'Xwarina Mêrdînê: Êvar li Konaka Kevir', CKB:'چێشتی ماردین: ئێوارە لە کۆشکێکی بەردین' }, image:null, location:'Mardin', duration:'Akşam', price:950, tags:['Gastronomi'], gradientIndex:0 },
+  { id:9, dest:'hasankeyf', title:{ TR:'Dicle Vadisi & Hasankeyf Tekne Turu', DE:'Tigristal & Hasankeyf-Bootstour', EN:'Tigris Valley & Hasankeyf Boat Tour', KU:'Newala Dîcleyê & Gera Keştiyê ya Heskîfê', CKB:'دۆڵی دیجلە و گەشتی بەلەمی حەسەنکێف' }, image:null, location:'Batman', duration:'Tam Gün', price:1050, tags:['Doğa'], gradientIndex:1 },
 ];
 
 function Nav({ activeLang, setActiveLang }) {
@@ -1441,6 +1444,8 @@ function App() {
     return { symbol: '₺', amount: amountTry };
   }
 
+  const langPrefix = LANG_URL_PREFIXES[activeLang] ? '/' + LANG_URL_PREFIXES[activeLang] : '';
+
   const [filter, setFilter] = React.useState('Tümü');
   const visible = filter === 'Tümü' ? EXPERIENCES : EXPERIENCES.filter(e => e.tags.includes(filter));
 
@@ -1498,11 +1503,13 @@ function App() {
           </div>
         )}
         <div className="exp-grid">
-          {visible.map(e => {
+          {visible.map(({ dest, ...e }) => {
             const priceConv = formatBundlePrice(e.price);
             const origConv = e.originalPrice ? formatBundlePrice(e.originalPrice) : null;
             return (
-              <ExperienceCard key={e.id} {...e}
+              // Gerçek bağlantı: klavyeyle de açılır, botlar da takip eder.
+              <a key={e.id} href={langPrefix + '/destinations/' + dest} className="exp-link">
+              <ExperienceCard {...e}
                 title={e.title[activeLang] || e.title.TR}
                 duration={expDuration(e.duration,activeLang)}
                 price={priceConv.amount}
@@ -1513,7 +1520,8 @@ function App() {
                 // imageAlt geçilmeyince alt="" kalıyordu — kart görselleri
                 // ekran okuyucuda ve SEO'da isimsizdi (bkz. BundleCard'daki aynı düzeltme).
                 imageAlt={e.title[activeLang] || e.title.TR}
-                image={e.image ? R[e.image] : undefined} onClick={()=>{}} />
+                image={e.image ? R[e.image] : undefined} />
+              </a>
             );
           })}
           {visible.length === 0 && <div className="exp-empty">{t('exp_empty',activeLang)}</div>}

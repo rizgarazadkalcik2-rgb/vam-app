@@ -3,6 +3,7 @@
 import { useState, useMemo } from "react";
 import Link from "next/link";
 import { localizeBundle, type VamBundle } from "@/lib/bundles";
+import { experienceTypesFor } from "@/lib/bundleExperiences";
 import { chip, t, type Lang } from "@/lib/dictionary";
 import { formatPrice, type Currency } from "@/lib/currency";
 import SmartImage from "@/app/components/SmartImage";
@@ -13,23 +14,9 @@ const MIN_BUNDLES_FOR_FILTERS = 8;
 
 const EXP_TYPES = ["Tümü", "Arkeoloji", "Tarih", "Doğa", "Kültür", "Gastronomi"];
 
-// Basit eşleştirme: bundle destinasyon ismi → deneyim tipi
-const DEST_EXP_MAP: Record<string, string[]> = {
-  "Göbeklitepe": ["Arkeoloji", "Tarih"],
-  "Harran": ["Tarih", "Kültür"],
-  "Mardin": ["Kültür", "Mimari"],
-  "Van": ["Tarih", "Doğa"],
-  "Diyarbakır": ["Tarih", "Kültür"],
-  "Hasankeyf": ["Tarih", "Arkeoloji"],
-  "Midyat": ["Kültür", "Mimari"],
-  "Nemrut Dağı": ["Arkeoloji", "Tarih"],
-  "Adıyaman": ["Tarih"],
-  "Kahta": ["Tarih"],
-};
-
 function bundleMatchesExp(b: VamBundle, exp: string): boolean {
   if (exp === "Tümü") return true;
-  return (b.destinations || []).some(d => (DEST_EXP_MAP[d] || []).includes(exp));
+  return experienceTypesFor(b.destinations).includes(exp);
 }
 
 function bundleMatchesDest(b: VamBundle, dest: string): boolean {
@@ -72,6 +59,12 @@ export default function BundlesClient({
     bundles.forEach(b => (b.destinations || []).forEach(d => all.add(d)));
     return ["Tümü", ...Array.from(all).sort()];
   }, [bundles]);
+
+  // Hiçbir rotada karşılığı olmayan deneyim tipi seçenek olarak gösterilmez.
+  const expOptions = useMemo(
+    () => EXP_TYPES.filter(e => bundles.some(b => bundleMatchesExp(b, e))),
+    [bundles]
+  );
 
   const clearFilters = () => { setFilterDest("Tümü"); setFilterExp("Tümü"); };
   const showFilterBar = bundles.length >= MIN_BUNDLES_FOR_FILTERS;
@@ -133,7 +126,7 @@ export default function BundlesClient({
         <span style={{ fontSize: 12, color: "var(--text-muted)", fontFamily: "var(--font-label)", letterSpacing: "0.1em", textTransform: "uppercase" }}>
           {t("bundle_label_experience", lang)}
         </span>
-        {EXP_TYPES.map(e => (
+        {expOptions.map(e => (
           <button key={e}
             className={`vc-chip${filterExp === e ? " active" : ""}`}
             onClick={() => setFilterExp(e)}

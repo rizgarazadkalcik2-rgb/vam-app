@@ -2051,7 +2051,14 @@ function App() {
   const [srchExp,      setSrchExp]      = React.useState('Tümü');
   const [srchDate,     setSrchDate]     = React.useState('');
 
-  const EXP_TYPES = ['Tümü','Arkeoloji','Tarih','Doğa','Kültür','Gastronomi','Match Weekends'];
+  // Hızlı seçim: içinde bulunulan ayı izleyen 4 ay. Elle yazılan aylar geçmişte kalıyordu.
+  const quickMonths = React.useMemo(() => {
+    const now = new Date();
+    return [1,2,3,4].map(n => {
+      const date = new Date(now.getFullYear(), now.getMonth() + n, 1);
+      return { date, value: date.getFullYear() + '-' + String(date.getMonth() + 1).padStart(2, '0') };
+    });
+  }, []);
 
   const handleSearch = () => {
     if (srchExp === 'Match Weekends') { window.location.href = '/match-weekends'; return; }
@@ -2109,6 +2116,14 @@ function App() {
       (liveBundles || []).forEach(b => (b.destinations || []).forEach(d => set.add(d)));
     }
     return ['Tümü', ...Array.from(set).sort()];
+  }, [livePackages, liveBundles]);
+  // Deneyim seçenekleri de aynı mantıkla: yalnızca yayındaki tur ya da rotalarda
+  // karşılığı olan tipler ("Gastronomi" hep boş sonuç veriyordu).
+  const expTypes = React.useMemo(() => {
+    const available = new Set(livePackages.length > 0
+      ? livePackages.map(p => p.category)
+      : (liveBundles || []).flatMap(b => b.experience_types || []));
+    return ['Tümü', ...['Arkeoloji','Tarih','Doğa','Kültür','Gastronomi'].filter(e => available.has(e)), 'Match Weekends'];
   }, [livePackages, liveBundles]);
   // Kategori çipleri (FILTERS) artık gerçekten filtreliyor — daha önce
   // activeFilter set ediliyordu ama listeye hiç uygulanmıyordu, yani çipler
@@ -2218,10 +2233,10 @@ function App() {
                     min={new Date().toISOString().slice(0,7)}
                     style={{background:'transparent',border:'1px solid rgba(255,255,255,0.2)',borderRadius:'4px',padding:'8px 10px',color:'rgba(246,240,228,0.9)',fontSize:'13px',width:'100%',colorScheme:'dark'}} />
                   <div style={{marginTop:'10px',display:'flex',gap:'8px',flexWrap:'wrap'}}>
-                    {['2026-07','2026-08','2026-09','2026-10'].map(m=>(
+                    {quickMonths.map(({date,value:m})=>(
                       <button key={m} onClick={()=>{setSrchDate(m);closeDropdown();}}
                         style={{padding:'5px 10px',borderRadius:'14px',fontSize:'11.5px',background: srchDate===m?'var(--color-primary)':'rgba(255,255,255,0.08)',color:'rgba(246,240,228,0.85)',border:'none',cursor:'pointer'}}>
-                        {new Date(m+'-01').toLocaleDateString(activeLang==='DE'?'de-DE':activeLang==='EN'?'en-US':activeLang==='KU'?'ku':activeLang==='CKB'?'ckb':'tr-TR',{month:'long'})}
+                        {date.toLocaleDateString(activeLang==='DE'?'de-DE':activeLang==='EN'?'en-US':activeLang==='KU'?'ku':activeLang==='CKB'?'ckb':'tr-TR',{month:'long'})}
                       </button>
                     ))}
                   </div>
@@ -2264,7 +2279,7 @@ function App() {
               <div className="search-field-val">{chip(srchExp,activeLang)}</div>
               {openField==='exp' && (
                 <div className="sf-dropdown right" onClick={e=>e.stopPropagation()}>
-                  {EXP_TYPES.map(et=>(
+                  {expTypes.map(et=>(
                     <div key={et} className={`sf-option${srchExp===et?' selected':''}`}
                          onClick={()=>{setSrchExp(et);closeDropdown();}}>
                       {chip(et,activeLang)}
@@ -2425,6 +2440,9 @@ function App() {
             const tr = activeLang !== 'TR' ? (b.translations && b.translations[activeLang]) : null;
             const bTitle = (tr && tr.title) || b.title;
             const bDesc = (tr && tr.description) || b.description;
+            // Öğe bazında TR'ye düşer (bkz. src/lib/bundles.ts mergeStringArray).
+            const trIncludes = (tr && tr.includes) || [];
+            const bIncludes = (b.includes || []).map((item, n) => (trIncludes[n] && trIncludes[n].trim()) ? trIncludes[n] : item);
             const bBadge = (tr && tr.badge) || b.badge || undefined;
             const priceConv = formatBundlePrice(Number(b.price));
             const origConv = b.original_price ? formatBundlePrice(Number(b.original_price)) : null;
@@ -2442,7 +2460,7 @@ function App() {
                 price={priceConv.amount}
                 currency={priceConv.symbol}
                 originalPrice={origConv ? origConv.amount : undefined}
-                includes={b.includes || []}
+                includes={bIncludes}
                 badge={bBadge}
                 gradientIndex={i}
                 onClick={()=>{window.location.href='/bundles/'+b.slug}} />
